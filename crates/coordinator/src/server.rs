@@ -50,7 +50,9 @@ impl DatabaseService for DatabaseServiceImpl {
     ) -> Result<Response<QueryResponse>, Status> {
         let req = request.into_inner();
         let mut coordinator = self.coordinator.lock().await;
+        
 
+        //this call calling execute query function inside lib.rs which uses our ownmade setup off query parser
         match coordinator.execute_query(req.query, req.parameters).await {
             Ok(result_rows) => {
                 // Convert the result rows to protobuf format

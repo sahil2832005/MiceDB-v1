@@ -16,3 +16,6 @@ sql_parser = { path = "../sql_parser" }
 
 [dev-dependencies]
 tokio-test = "0.4"
+tonic = "0.13.1"
+prost = "0.13.5"
+futures = "0.3"
