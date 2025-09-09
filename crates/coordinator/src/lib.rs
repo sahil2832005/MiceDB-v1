@@ -34,8 +34,8 @@ impl Coordinator {
 
         // Handle the parsed statement
         match sql_stmt {
-            SqlStatement::Select { columns, table, where_clause, limit } => {
-                self.handle_select(columns, table, where_clause, limit, &parameters).await
+            SqlStatement::Select { columns, table, joins, where_clause, group_by, limit } => {
+                self.handle_select(columns, table, joins, where_clause, group_by, limit, &parameters).await
             },
             SqlStatement::Insert { table, columns, values } => {
                 self.handle_insert(table, columns, values, &parameters).await
@@ -57,12 +57,15 @@ impl Coordinator {
         &mut self, 
         columns: Vec<String>, 
         table: String, 
+        joins: Vec<sql_parser::JoinClause>,
         where_clause: Option<sql_parser::WhereClause>,
+        group_by: Option<Vec<String>>,
         limit: Option<usize>,
         parameters: &HashMap<String, String>
     ) -> Result<Vec<HashMap<String, String>>> {
         // Implement distributed SELECT logic
         // For now, return empty result set
+        // TODO: Implement JOIN and GROUP BY handling
         Ok(Vec::new())
     }
 
